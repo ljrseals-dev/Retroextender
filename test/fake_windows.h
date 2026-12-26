@@ -12,5 +12,7 @@ static inline HMODULE GetModuleHandleA(const char *n) { (void)n; return (HMODULE
 static inline FARPROC GetProcAddress(HMODULE m, const char *n) { (void)m; (void)n; return 0; }
 static inline DWORD GetTickCount(void) { return fake_tick; }
 static inline void GetSystemInfo(SYSTEM_INFO *i) { i->dwNumberOfProcessors = 2; }
-static inline DWORD GetFileSize(HANDLE f, DWORD *h) { (void)f; *h = fake_high; return fake_low; }
+extern DWORD fake_fail;
+static inline DWORD GetFileSize(HANDLE f, DWORD *h) { (void)f; *h = fake_high; if (fake_fail) fake_error = fake_fail; return fake_low; }
+static inline void SetLastError(DWORD e) { fake_error = e; }
 static inline DWORD GetLastError(void) { return fake_error; }

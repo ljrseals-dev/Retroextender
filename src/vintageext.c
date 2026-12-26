@@ -34,6 +34,7 @@ BOOL ve_GetFileSizeEx(HANDLE file, LARGE_INTEGER *size) {
     DWORD low, high = 0;
     if (!size) return FALSE;
     if (f) return f(file, size);
+    SetLastError(0);
     low = GetFileSize(file, &high);
     if (low == 0xFFFFFFFFu && GetLastError() != 0) return FALSE;
     size->QuadPart = (long long)(((ULONGLONG)high << 32) | low);
